@@ -31,7 +31,7 @@ resource "aws_instance" "provision-instance" {
   connection {
     type     = "ssh"
     user     = "ec2-user"
-    password = "DevOps321"
+    password = "thepassword"
     host     = self.public_ip
   }
 
