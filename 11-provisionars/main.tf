@@ -37,7 +37,6 @@ resource "aws_instance" "provision-instance" {
 
   provisioner "remote-exec" {
     inline = [
-      "dnf install nginx -y",
       "sudo dnf install nginx -y",
       "sudo systemctl enable nginx",
       "sudo systemctl start nginx",
@@ -66,6 +65,15 @@ resource "aws_security_group" "allow_terraform" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp" # all traffic
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+
+  # Allow HTTP
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
